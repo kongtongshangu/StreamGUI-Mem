@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluating Streaming GUI Memory for Unknown Future Tasks with StreamGUI-Mem</title>
+<meta name="description" content="What should a GUI agent remember before it knows the task? Explore a streaming memory benchmark with 610 recordings, 1,830 requests and verified actions.">
+<meta property="og:title" content="StreamGUI-Mem · Streaming GUI memory for unknown future tasks">
+<meta property="og:description" content="One screen history, one frozen memory, three independent tasks. Explore the interactive example and benchmark results.">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+<symbol id="doc" viewBox="0 0 24 24"><path d="M13 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9zm0 0v7h7M8 13h8m-8 4h6"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14a9 3.5 0 0 0 18 0V5M3 12a9 3.5 0 0 0 18 0"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="plot" viewBox="0 0 24 24"><path d="M4 3v18h18M9 16v-4m5 4V5m5 11V9"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+<symbol id="one" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 7v4l2 1"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+</svg>
+<header><nav class="wrap">
+<a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">StreamGUI-Mem</a>
+<div class="links"><a href="#overview">Overview</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#dataset">Dataset</a></div>
+<a class="repo" href="https://github.com/kongtongshangu/StreamGUI-Mem">GitHub <svg><use href="#go"/></svg></a>
+</nav></header>
+<main>
+<div class="wrap intro">
+<h1>StreamGUI<span>-Mem</span></h1>
+<p class="subtitle">Evaluating Streaming GUI Memory for Unknown Future Tasks</p>
+<!-- Add the author byline and replace the two disabled controls when public URLs are available. -->
+<div class="actions">
+<button disabled><svg><use href="#doc"/></svg>Paper <small>Coming soon</small></button>
+<button disabled><svg><use href="#code"/></svg>Code <small>Coming soon</small></button>
+<a href="#dataset"><svg><use href="#data"/></svg>Dataset</a>
+<a href="#results" class="primary"><svg><use href="#plot"/></svg>Results</a>
+</div>
+</div>
+<figure class="wrap teaser" aria-label="Interactive illustration of frozen-memory branching">
+<div class="fighead">
+<h2>One memory, three future tasks</h2>
+<div class="seg" id="history" role="group" aria-label="Choose a screen history">
+<button aria-pressed="true">Original</button><button aria-pressed="false">Edit A</button><button aria-pressed="false">Edit B</button>
+</div>
+</div>
+<div class="flow">
+<div class="window">
+<div class="chrome"><i></i><i></i><i></i><span></span></div>
+<div class="agenda"><svg><use href="#cal"/></svg> Exhibition schedule</div>
+<div id="shows"></div>
+</div>
+<div class="memory">
+<svg class="wires" viewBox="0 0 300 220" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 110H105 M195 110H300 M202 110Q245 110 245 69V64Q245 30 284 30H300 M202 110Q245 110 245 151V156Q245 190 284 190H300"/>
+<circle cx="2" cy="110" r="3"/><circle cx="298" cy="30" r="3"/><circle cx="298" cy="110" r="3"/><circle cx="298" cy="190" r="3"/>
+</svg>
+<svg class="stack" viewBox="0 0 160 148" aria-hidden="true">
+<defs>
+<linearGradient id="edge"><stop stop-color="#4566e5"/><stop offset=".5" stop-color="#2a51d7"/><stop offset="1" stop-color="#133abb"/></linearGradient>
+<linearGradient id="face" x2=".75" y2="1"><stop stop-color="#91cdff"/><stop offset=".6" stop-color="#558dff"/><stop offset="1" stop-color="#3b60f8"/></linearGradient>
+<g id="layer" stroke-linejoin="round">
+<path fill="url(#edge)" stroke="#254ad3" d="M14 43V53Q14 57 21 60L73 85Q80 88 87 85L139 60Q146 57 146 53V43Z"/>
+<path fill="url(#face)" stroke="#effbff" stroke-width="1.6" d="M20 37 73 12Q80 9 87 12L140 37Q152 43 140 49L87 74Q80 77 73 74L20 49Q8 43 20 37Z"/>
+<path d="M29 53l11 5" stroke="#aeefff" stroke-width="3" stroke-linecap="round"/>
+</g>
+</defs>
+<use href="#layer" y="49"/><use href="#layer" y="25"/><use href="#layer" y="1"/>
+<g transform="translate(80 44) scale(1 .65) rotate(30)" stroke="white" stroke-width="3.5" stroke-linejoin="round">
+<rect x="-18" y="-16" width="36" height="32" rx="5"/><path d="M-17-6H17M-9 3H8M-9 10H2"/></g>
+<circle cx="126" cy="103" r="23" fill="white" stroke="#dce5ff" stroke-width="2"/>
+<use href="#lock" x="114" y="90" width="24" height="24" stroke="#2851cc" stroke-width="2.3"/>
+</svg>
+<strong>Frozen memory</strong><small>Tasks still unknown</small>
+</div>
+<div class="tasks" aria-live="polite">
+<div class="task"><svg><use href="#one"/></svg><div>When is Show 1?<b>Morning</b></div><em></em></div>
+<div class="task"><svg><use href="#list"/></svg><div>Which shows run in the evening?<b>Shows 3 and 6</b></div><em></em></div>
+<div class="task"><svg><use href="#compare"/></svg><div>Do Shows 1 and 4 share a slot?<b>No</b></div><em></em></div>
+</div>
+</div>
+<figcaption><span>Interactive example</span><p id="hint" aria-live="polite">Choose Edit A or Edit B to see which answers should change when one show moves.</p></figcaption>
+</figure>
+<div class="wrap numbers">
+<div><strong>23</strong>Controlled apps</div><div><strong>610</strong>GUI recordings</div><div><strong>1,830</strong>Follow-up requests</div><div><strong>1,020</strong>Intervention pairs</div>
+</div>
+<section id="overview" class="narrow">
+<h2>What should a GUI agent remember before it knows the task?</h2>
+<p>A user checks an exhibition schedule and closes the tab. Later, they might ask an assistant to enter one show’s time, list every evening show, or compare two time slots. Each request depends on a different part of the same screen.</p>
+<p>StreamGUI-Mem tests how well a limited memory supports those future actions. The agent watches the screen stream once and freezes its memory before seeing any request. Three independent readers then use that same memory and the final screen. We check what each reader actually wrote by reading the value back from the application.</p>
+</section>
+<div class="band"><section id="benchmark" class="wrap">
+<div class="eyebrow">Benchmark design</div>
+<h2>From screen history to verified actions</h2>
+<div class="steps">
+<article><h3>01 &nbsp; Observe the stream</h3><p>Each controlled workflow has two presentations of the same underlying facts. We vary one property of the interface to study how it affects memory.</p></article>
+<article><h3>02 &nbsp; Freeze and branch</h3><p>Each history gets one memory budget. Readers work in isolation, so an answer to one request cannot help with the next.</p></article>
+<article><h3>03 &nbsp; Trace the evidence</h3><p>We check whether the needed fact survived, whether the reader recovered it, and whether the application stored the correct value.</p></article>
+</div>
+<div class="traits">
+<div><svg viewBox="0 0 128 40"><path d="M2 32H20V8H36V32H52V8H68V32H84V8H100V32H126"/><path class="accent" d="M2 24H77V16H126"/></svg>Visual and semantic change</div>
+<div><svg viewBox="0 0 128 40"><path d="M11 20H116"/><circle cx="16" cy="20" r="10"/><circle cx="64" cy="20" r="10"/><circle class="accent" cx="112" cy="20" r="10"/></svg>Version evolution</div>
+<div><svg viewBox="0 0 128 40"><path d="M2 32H126"/><path class="accent" d="M52 32V6H74V32Z"/></svg>Transient evidence</div>
+<div><svg viewBox="0 0 128 40"><path d="M6 30V10M14 30V10M22 30V10M52 30V10M79 30V10"/><path class="accent" d="M94 30V10M102 30V10M110 30V10M118 30V10"/></svg>Irregular interaction rhythm</div>
+</div>
+</section></div>
+<section id="results" class="wrap">
+<div class="eyebrow">Controlled recordings</div>
+<div class="row"><h2>Results</h2><div class="seg" id="split" role="group" aria-label="Application split"><button aria-pressed="true">Main apps</button><button aria-pressed="false">Held-out apps</button></div></div>
+<p class="lead" id="finding"></p>
+<div class="chart">
+<div class="metrics" role="group" id="metric" aria-label="Success metric"><button aria-pressed="true">Action</button><button aria-pressed="false">Joint</button><button aria-pressed="false">Change</button><button aria-pressed="false">Hold</button><button aria-pressed="false">Triple</button></div>
+<div aria-live="polite"><p id="definition"></p><div id="bars"></div></div>
+</div>
+<p class="note">All readers use GPT-6.1 Terra with low reasoning effort and see the same final screen. Note updates a 200-character summary from changes in a 2 Hz stream. Uniform sampling uses the recording duration to select the midpoint of each time bin. P16 adapts a pyramid memory bank to select frames online. The 16- and 32-frame policies were evaluated in follow-up runs.</p>
+</section>
+<section id="dataset" class="wrap">
+<div class="eyebrow">Dataset</div>
+<h2>Two controlled splits and a simulated setting</h2>
+<p class="lead">Each of the 85 controlled workflows yields six recordings. We combine both presentations with the original history and two separate edits. Of the 1,020 original–edited request pairs, 582 require a different action and 438 require the same action.</p>
+<table>
+<thead><tr><th>Split</th><th>Sources</th><th>Recordings</th><th>Requests</th></tr></thead>
+<tbody><tr><th>Main <small>15 apps</small></th><td>60</td><td>360</td><td>1,080</td></tr>
+<tr><th>Held-out <small>8 unseen apps</small></th><td>25</td><td>150</td><td>450</td></tr>
+<tr><th>AI-simulated <small>Scripted sessions</small></th><td>100</td><td>100</td><td>300</td></tr></tbody>
+<tfoot><tr><th>Total</th><td>185</td><td>610</td><td>1,830</td></tr></tfoot>
+</table>
+<p class="note">The simulated setting covers 73 single-app and 27 cross-app sessions. Each has two history-dependent requests and one final-screen control. We evaluate these sessions separately.</p>
+<div class="access"><div><strong>Observation videos on Hugging Face</strong><p>This repository is private. Only users with access can open it.</p></div>
+<a href="https://huggingface.co/datasets/hugoverse/StreamGUI-Mem"><svg><use href="#lock"/></svg>Dataset <svg><use href="#go"/></svg></a></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img src="mark.svg" width="28" height="28" alt="">StreamGUI-Mem</a><a class="repo" href="https://github.com/kongtongshangu/StreamGUI-Mem">Website source <svg><use href="#go"/></svg></a></div></footer>
+</body></html>
