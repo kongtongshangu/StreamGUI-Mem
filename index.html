@@ -9,7 +9,10 @@
 <meta property="og:description" content="One screen history, one frozen memory, three independent tasks. Explore the interactive example and benchmark results.">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://kongtongshangu.github.io/StreamGUI-Mem/demo/framework.png">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="demo.css">
+<script defer src="demo.js"></script>
 <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -27,7 +30,7 @@
 </svg>
 <header><nav class="wrap">
 <a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">StreamGUI-Mem</a>
-<div class="links"><a href="#overview">Overview</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#dataset">Dataset</a></div>
+<div class="links"><a href="#demo">Demo</a><a href="#overview">Overview</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#dataset">Dataset</a></div>
 <a class="repo" href="https://github.com/kongtongshangu/StreamGUI-Mem">GitHub <svg><use href="#go"/></svg></a>
 </nav></header>
 <main>
@@ -39,10 +42,83 @@
 <button disabled><svg><use href="#doc"/></svg>Paper <small>Coming soon</small></button>
 <button disabled><svg><use href="#code"/></svg>Code <small>Coming soon</small></button>
 <a href="#dataset"><svg><use href="#data"/></svg>Dataset</a>
-<a href="#results" class="primary"><svg><use href="#plot"/></svg>Results</a>
+<a href="#results"><svg><use href="#plot"/></svg>Results</a>
+<a href="#demo" class="primary"><svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg>Try the demo</a>
 </div>
 </div>
-<figure class="wrap teaser" aria-label="Interactive illustration of frozen-memory branching">
+<figure class="wrap protocol" id="framework">
+<a href="demo/framework.png" target="_blank" rel="noopener" aria-label="Open the original framework figure at full resolution">
+<img width="3396" height="1714" src="demo/framework.png" alt="The StreamGUI-Mem framework varies GUI presentations and historical facts, freezes a shared memory before three independent tasks, and verifies stored evidence and application writes.">
+</a>
+<figcaption><span>Figure 1</span><p>Watch one screen stream, freeze one memory, then act on three requests.</p>
+<a href="demo/framework.png" target="_blank" rel="noopener">Full size <svg><use href="#go"/></svg></a></figcaption>
+</figure>
+<div class="wrap numbers">
+<div><strong>23</strong>Controlled apps</div><div><strong>610</strong>GUI recordings</div><div><strong>1,830</strong>Follow-up requests</div><div><strong>1,020</strong>Intervention pairs</div>
+</div>
+<section id="demo" class="wrap">
+<div class="eyebrow">Interactive video demo</div>
+<h2>What will you remember when the screen changes?</h2>
+<p class="lead">Watch a short recording and keep a note of up to 60 characters. Freeze it to reveal three requests. Can one note help you answer all three?</p>
+<div id="clips" role="group" aria-label="Choose a recording">
+<button aria-pressed="true"><span>01 &nbsp; Mattermost</span>Tea break</button>
+<button aria-pressed="false"><span>02 &nbsp; Nextcloud Calendar</span>Story time</button>
+<button aria-pressed="false"><span>03 &nbsp; TiddlyWiki</span>Conservation log</button>
+<button aria-pressed="false"><span>04 &nbsp; BookStack</span>Archive codes</button>
+</div>
+<div class="lab">
+<div class="labHead"><strong id="scene"></strong><span id="clipType"></span></div>
+<div class="labBody">
+<div class="labLeft">
+<div class="screen">
+<video id="clip" controls playsinline muted preload="metadata" poster="demo/tea.jpg" src="demo/tea.mp4" aria-label="StreamGUI-Mem recording with English summary below" aria-describedby="translation"></video>
+<div id="cover" hidden><svg><use href="#lock"/></svg><strong>Memory frozen</strong><p>The clip is hidden until you finish.</p></div>
+</div>
+<div class="caption" id="translations"><b>English summary</b><p id="translation"></p></div>
+<div id="playControls"><button class="plain" id="restart">Replay clip</button><div id="speeds" class="seg" role="group" aria-label="Playback speed"><button aria-pressed="false">1×</button><button aria-pressed="true">2×</button><button aria-pressed="false">3×</button></div></div>
+<p id="loadError" hidden>Playback unavailable. <a id="fileLink" href="demo/tea.mp4">Open this MP4 directly</a>.</p>
+</div>
+<div class="labSide">
+<div id="memo">
+<div class="memoTop"><label for="memoryNote">Your memory</label><span id="count">0 / 60</span></div>
+<textarea id="memoryNote" rows="3" placeholder="What might matter later?" autocomplete="off" spellcheck="false"></textarea>
+</div>
+<div id="observe">
+<p><svg><use href="#lock"/></svg>All three requests stay hidden until you freeze your note.</p>
+<button class="solid" id="freeze">Freeze note &amp; see tasks</button>
+<p class="privacy">Your note stays in this tab.</p>
+</div>
+<div id="quiz" hidden><h3 id="questionTitle" tabindex="-1">Three follow-up requests</h3><form id="choices"></form></div>
+<div id="review" hidden>
+<h3 id="score" tabindex="-1"></h3><p id="lesson"></p><div id="explain"></div>
+</div>
+<button class="plain" id="again" hidden>Start this clip over</button>
+</div>
+</div>
+</div>
+<p class="note">These continuous excerpts come from scripted sessions in real applications. The English summaries, 60-character limit and practice questions are for this demo only. The benchmark runs each request independently with the same frozen memory and final screen, then checks the value saved in the app.</p>
+</section>
+<section id="overview" class="narrow">
+<h2>What should a GUI agent remember before it knows the task?</h2>
+<p>A user checks an exhibition schedule and closes the tab. Later, they might ask an assistant to enter one show’s time, list every evening show, or compare two time slots. Each request depends on a different part of the same screen.</p>
+<p>StreamGUI-Mem tests how well a limited memory supports those future actions. The agent watches the screen stream once and freezes its memory before seeing any request. Three independent readers then use that same memory and the final screen. We check what each reader actually wrote by reading the value back from the application.</p>
+</section>
+<div class="band"><section id="benchmark" class="wrap">
+<div class="eyebrow">Benchmark design</div>
+<h2>From screen history to verified actions</h2>
+<div class="steps">
+<article><h3>01 &nbsp; Observe the stream</h3><p>Each controlled workflow has two presentations of the same underlying facts. We vary one property of the interface to study how it affects memory.</p></article>
+<article><h3>02 &nbsp; Freeze and branch</h3><p>Each history gets one memory budget. Readers work in isolation, so an answer to one request cannot help with the next.</p></article>
+<article><h3>03 &nbsp; Trace the evidence</h3><p>We check whether the needed fact survived, whether the reader recovered it, and whether the application stored the correct value.</p></article>
+</div>
+<div class="traits">
+<div><svg viewBox="0 0 128 40"><path d="M2 32H20V8H36V32H52V8H68V32H84V8H100V32H126"/><path class="accent" d="M2 24H77V16H126"/></svg>Visual and semantic change</div>
+<div><svg viewBox="0 0 128 40"><path d="M11 20H116"/><circle cx="16" cy="20" r="10"/><circle cx="64" cy="20" r="10"/><circle class="accent" cx="112" cy="20" r="10"/></svg>Version evolution</div>
+<div><svg viewBox="0 0 128 40"><path d="M2 32H126"/><path class="accent" d="M52 32V6H74V32Z"/></svg>Transient evidence</div>
+<div><svg viewBox="0 0 128 40"><path d="M6 30V10M14 30V10M22 30V10M52 30V10M79 30V10"/><path class="accent" d="M94 30V10M102 30V10M110 30V10M118 30V10"/></svg>Irregular interaction rhythm</div>
+</div>
+</section></div>
+<figure id="interventions" class="wrap teaser" aria-label="Interactive illustration of frozen-memory branching">
 <div class="fighead">
 <h2>One memory, three future tasks</h2>
 <div class="seg" id="history" role="group" aria-label="Choose a screen history">
@@ -86,29 +162,6 @@
 </div>
 <figcaption><span>Interactive example</span><p id="hint" aria-live="polite">Choose Edit A or Edit B to see which answers should change when one show moves.</p></figcaption>
 </figure>
-<div class="wrap numbers">
-<div><strong>23</strong>Controlled apps</div><div><strong>610</strong>GUI recordings</div><div><strong>1,830</strong>Follow-up requests</div><div><strong>1,020</strong>Intervention pairs</div>
-</div>
-<section id="overview" class="narrow">
-<h2>What should a GUI agent remember before it knows the task?</h2>
-<p>A user checks an exhibition schedule and closes the tab. Later, they might ask an assistant to enter one show’s time, list every evening show, or compare two time slots. Each request depends on a different part of the same screen.</p>
-<p>StreamGUI-Mem tests how well a limited memory supports those future actions. The agent watches the screen stream once and freezes its memory before seeing any request. Three independent readers then use that same memory and the final screen. We check what each reader actually wrote by reading the value back from the application.</p>
-</section>
-<div class="band"><section id="benchmark" class="wrap">
-<div class="eyebrow">Benchmark design</div>
-<h2>From screen history to verified actions</h2>
-<div class="steps">
-<article><h3>01 &nbsp; Observe the stream</h3><p>Each controlled workflow has two presentations of the same underlying facts. We vary one property of the interface to study how it affects memory.</p></article>
-<article><h3>02 &nbsp; Freeze and branch</h3><p>Each history gets one memory budget. Readers work in isolation, so an answer to one request cannot help with the next.</p></article>
-<article><h3>03 &nbsp; Trace the evidence</h3><p>We check whether the needed fact survived, whether the reader recovered it, and whether the application stored the correct value.</p></article>
-</div>
-<div class="traits">
-<div><svg viewBox="0 0 128 40"><path d="M2 32H20V8H36V32H52V8H68V32H84V8H100V32H126"/><path class="accent" d="M2 24H77V16H126"/></svg>Visual and semantic change</div>
-<div><svg viewBox="0 0 128 40"><path d="M11 20H116"/><circle cx="16" cy="20" r="10"/><circle cx="64" cy="20" r="10"/><circle class="accent" cx="112" cy="20" r="10"/></svg>Version evolution</div>
-<div><svg viewBox="0 0 128 40"><path d="M2 32H126"/><path class="accent" d="M52 32V6H74V32Z"/></svg>Transient evidence</div>
-<div><svg viewBox="0 0 128 40"><path d="M6 30V10M14 30V10M22 30V10M52 30V10M79 30V10"/><path class="accent" d="M94 30V10M102 30V10M110 30V10M118 30V10"/></svg>Irregular interaction rhythm</div>
-</div>
-</section></div>
 <section id="results" class="wrap">
 <div class="eyebrow">Controlled recordings</div>
 <div class="row"><h2>Results</h2><div class="seg" id="split" role="group" aria-label="Application split"><button aria-pressed="true">Main apps</button><button aria-pressed="false">Held-out apps</button></div></div>

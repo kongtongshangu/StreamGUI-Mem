@@ -6,7 +6,7 @@
 
 **Evaluating Streaming GUI Memory for Unknown Future Tasks with StreamGUI-Mem**
 
-[Project page](https://kongtongshangu.github.io/StreamGUI-Mem/) · [Interactive example](https://kongtongshangu.github.io/StreamGUI-Mem/#history) · [Results](https://kongtongshangu.github.io/StreamGUI-Mem/#results) · [Dataset details](https://kongtongshangu.github.io/StreamGUI-Mem/#dataset)
+[Project page](https://kongtongshangu.github.io/StreamGUI-Mem/) · [Video demo](https://kongtongshangu.github.io/StreamGUI-Mem/#demo) · [History edits](https://kongtongshangu.github.io/StreamGUI-Mem/#interventions) · [Results](https://kongtongshangu.github.io/StreamGUI-Mem/#results) · [Dataset details](https://kongtongshangu.github.io/StreamGUI-Mem/#dataset)
 
 </div>
 
@@ -24,6 +24,14 @@ Changing one historical fact lets us check two kinds of behavior. A request that
 | **Total** | **185** | **610** | **1,830** |
 
 The controlled splits cover 23 applications. We evaluate the scripted sessions separately.
+
+## Try the benchmark
+
+[![StreamGUI-Mem evaluation framework](demo/framework.png)](https://kongtongshangu.github.io/StreamGUI-Mem/#demo)
+
+[Watch four short recordings](https://kongtongshangu.github.io/StreamGUI-Mem/#demo) from Mattermost, Nextcloud Calendar, TiddlyWiki and BookStack. Take a short note, freeze it and try three practice requests. Each answer links back to the moment where the evidence appeared.
+
+The clips are continuous excerpts transcoded for web playback. The English summaries and practice questions are specific to the website. The exercise runs locally in your browser and does not contribute to benchmark scores.
 
 ## Resources
 

@@ -1,0 +1,85 @@
+[hidden]{display:none!important}
+.protocol{width:min(1180px,94%);margin:auto}
+.protocol img{width:100%;height:auto;display:block;cursor:zoom-in}
+.protocol figcaption{border-block:1px solid var(--line);margin-top:14px;align-items:center}
+.protocol figcaption a{display:inline-flex;gap:4px;align-items:center;font-weight:600;color:var(--blue);white-space:nowrap}
+.protocol a svg{width:14px}
+#interventions{margin-top:62px}
+#demo{padding-bottom:0}
+#demo .lead{max-width:860px}
+#clips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 14px}
+#clips button{background:#fff;border:1px solid var(--line);border-radius:13px;text-align:left;padding:13px 18px;font-weight:650;font-size:17px;letter-spacing:-.02em}
+#clips button:hover{border-color:#9bb8ff}
+#clips span{display:block;font-weight:500;font-size:13px;letter-spacing:0;color:var(--gray)}
+#clips [aria-pressed=true]{background:#ecf3ff;color:#1949c5;border-color:#3973f0;box-shadow:0 0 0 1px #3973f0 inset}
+#clips [aria-pressed=true] span{color:#2853bd}
+.lab{border:1px solid #d9e3f3;box-shadow:0 7px 32px #1738810a;border-radius:18px;margin-bottom:18px;overflow:hidden}
+.labHead,.memoTop,#playControls{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.labHead{padding:16px 23px;flex-wrap:wrap;background:#f5f8ff;border-bottom:1px solid var(--line)}
+.labHead strong{font-size:19px;letter-spacing:-.02em}
+.labHead span,.memoTop span{color:#465c7c;font-size:14px;font-variant-numeric:tabular-nums}
+.labBody{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(310px,1fr);align-items:start}
+.labLeft,.labSide{padding:22px;min-width:0}
+.labLeft{position:sticky;top:0}
+.labSide{border-left:1px solid var(--line);align-self:stretch}
+.screen{background:#142542;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+#clip{width:100%;height:100%;display:block}
+#cover{height:100%;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:white;background:radial-gradient(ellipse at 50% 30%,#284c8d,#102344)}
+#cover strong{font-size:23px;letter-spacing:-.03em}
+#cover svg{width:38px;height:38px;margin-bottom:8px;color:#bad7ff}
+#cover p{color:#d9e6ff;text-align:center;font-size:14px}
+.caption{min-height:102px;padding:13px 0 12px;font-size:15px}
+.caption b{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#2751b8}
+.caption p{color:#233c62;line-height:1.5;margin-top:3px}
+#playControls{border-top:1px solid var(--line);padding-top:12px}
+#speeds{background:#eff3fc}
+#speeds button{padding:3px 14px;font-size:13px}
+.plain,#loadError a{color:#2251cf;font-weight:600;font-size:14px}
+.plain:hover,#loadError a:hover{text-decoration:underline}
+.memoTop label{font-size:17px;font-weight:650}
+#memoryNote{width:100%;resize:vertical;margin-top:10px;border:1px solid #cdd8eb;background:#fbfcff;border-radius:10px;min-height:108px;padding:13px;font:inherit;line-height:1.5;color:var(--ink);display:block}
+#memoryNote:focus{outline:2px solid #6190fa}
+#memoryNote:read-only{background:#eff5ff;min-height:0;height:96px}
+#observe{padding-top:20px}
+#observe p{font-size:14px;line-height:1.55;display:flex;gap:10px;align-items:flex-start}
+#observe svg{color:var(--blue);margin-top:2px}
+.solid{background:var(--blue);color:#fff;font-size:15px;font-weight:600;border-radius:10px;display:block;width:100%;padding:12px 8px;margin:23px 0 10px}
+.solid:hover{background:#1841b2}
+#observe .privacy{font-size:12px;justify-content:center}
+#quiz h3,#review h3{margin:20px 0 6px;font-size:18px}
+#quiz fieldset{border:0;padding:0;margin:14px 0;min-width:0}
+#quiz legend{font-weight:600;font-size:15px;line-height:1.35;margin-bottom:5px}
+#choices label{display:flex;align-items:center;padding:5px 6px;border-radius:6px;gap:7px;font-size:14px;cursor:pointer;line-height:1.45}
+#choices label:hover{background:var(--ice)}
+#choices label:has(:checked){background:#eaf1ff;color:#1340b7}
+#choices input{margin:0;accent-color:var(--blue)}
+#again{margin-top:12px}
+#lesson,.outcome p{font-size:14px;line-height:1.45}
+.outcome{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.outcome strong{color:#057557}
+.missed strong{color:#984708}
+.outcome button{font-size:13px;line-height:1.45;text-align:left;display:block;color:#204ebd;background:#eef4ff;padding:7px 10px;width:100%;border-radius:6px;margin-top:6px}
+.outcome button:hover{background:#dfeaff}
+@media(min-width:901px){
+.lab{overflow:clip}
+#demo[data-phase=quiz] .labBody,#demo[data-phase=review] .labBody{grid-template-columns:minmax(0,1.4fr) minmax(370px,1fr)}
+}
+@media(max-width:900px){
+.labBody{display:block}.labLeft{position:static}.labSide{border:0;border-top:1px solid var(--line)}
+#clips{grid-template-columns:1fr 1fr}
+#demo[data-phase=quiz] .labLeft{padding:0}
+#demo[data-phase=quiz] .screen{aspect-ratio:auto;border-radius:0}
+#cover{padding:14px;gap:3px}#cover strong{font-size:17px}#cover svg{display:none}
+#memoryNote{min-height:82px}#observe{padding-top:10px}
+.caption{min-height:0}
+}
+@media(max-width:620px){
+.protocol figcaption{padding:10px;font-size:13px}
+.protocol figcaption p{margin:4px 0}
+.actions a.primary{grid-column:1/-1}
+#clips{gap:8px}#clips button{padding:10px;font-size:14px;line-height:1.5}
+#clips span{font-size:11px}
+.labHead{padding:12px 14px;gap:2px}.labHead strong{font-size:16px}.labHead span{font-size:12px}
+.labLeft,.labSide{padding:13px}.caption{font-size:14px}.lab{border-radius:13px}
+#speeds button{padding-inline:9px}#interventions{margin-top:32px}
+}
