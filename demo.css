@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-.protocol{width:min(1180px,94%);margin:auto}
+.protocol{width:min(940px,94%);margin:auto}
 .protocol img{width:100%;height:auto;display:block;cursor:zoom-in}
 .protocol figcaption{border-block:1px solid var(--line);margin-top:14px;align-items:center}
 .protocol figcaption a{display:inline-flex;gap:4px;align-items:center;font-weight:600;color:var(--blue);white-space:nowrap}
